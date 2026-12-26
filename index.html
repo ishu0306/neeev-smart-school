@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEEV Smart School</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="logo">N</div>
+            <h1>NEEV SMART SCHOOL</h1>
+            <p class="tagline">One School. One Platform. Better Learning.</p>
+
+            <h2>Welcome back!</h2>
+            <p class="login-text">Who is signing in?</p>
+
+            <div class="role-container">
+                <button class="role-btn" onclick="selectRole('Student')"><strong>Student</strong></button>
+                <button class="role-btn" onclick="selectRole('Teacher')"><strong>Teacher</strong></button>
+                <button class="role-btn" onclick="selectRole('Parent')"><strong>Parent</strong></button>
+            </div>
+
+            <div id="loginForm" class="login-form">
+                <h3 id="selectedRole">Select your role</h3>
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="password" placeholder="Password">
+                <button class="login-btn" onclick="loginUser()">Sign in</button>
+                <p id="message"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="dashboardPage" class="dashboard hidden">
+        <header class="topbar">
+            <div>
+                <h1>NEEV SMART SCHOOL</h1>
+                <p id="dashboardRole"></p>
+            </div>
+            <button onclick="logoutUser()" class="logout-btn">Log out</button>
+        </header>
+
+        <main class="dashboard-content">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="openAttendance()"><h3>Attendance</h3><p>View your attendance</p></div>
+                <div class="dashboard-card" onclick="openHomework()"><h3>Homework</h3><p>Check your homework</p></div>
+                <div class="dashboard-card" onclick="openMarks()"><h3>Test Marks</h3><p>View test results</p></div>
+                <div class="dashboard-card" onclick="openAnnouncements()"><h3>Announcements</h3><p>School announcements</p></div>
+                <div class="dashboard-card" onclick="openPerformance()"><h3>Performance</h3><p>Check your performance</p></div>
+                <div class="dashboard-card" onclick="openProfile()"><h3>Profile</h3><p>View your profile</p></div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- STUDENT PROFILE PAGE -->
+    <div id="profilePage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeProfile()">Back to Dashboard</button>
+            <h2>Student Profile</h2>
+            <div class="profile-info">
+                <div class="profile-row"><span>Name</span><strong id="profileName">Loading...</strong></div>
+                <div class="profile-row"><span>Class</span><strong id="profileClass">Loading...</strong></div>
+                <div class="profile-row"><span>Section</span><strong id="profileSection">Loading...</strong></div>
+                <div class="profile-row"><span>Roll Number</span><strong id="profileRollNo">Loading...</strong></div>
+                <div class="profile-row"><span>Role</span><strong id="profileRole">Loading...</strong></div>
+                <div class="profile-row"><span>Email</span><strong id="profileEmail">Loading...</strong></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- STUDENT ATTENDANCE PAGE -->
+    <div id="attendancePage" class="attendance-page hidden">
+        <div class="attendance-card">
+            <button class="back-btn" onclick="closeAttendance()">Back to Dashboard</button>
+            <h2>Attendance</h2>
+            <div class="attendance-summary">
+                <div class="attendance-card"><h3>Total Days</h3><div id="totaldays">0</div></div>
+                <div class="attendance-card"><h3>Present</h3><div id="presentDays">0</div></div>
+                <div class="attendance-card"><h3>Absent</h3><div id="absentDays">0</div></div>
+                <div class="attendance-card"><h3>Attendance %</h3><div id="attendancePercentage">0%</div></div>
+            </div>
+            <div id="attendanceMessage" class="attendance-message"></div>
+        </div>
+    </div>
+
+
+    <!-- TEACHER DASHBOARD -->
+    <div id="teacherDashboard" class="hidden">
+        <div class="teacher-header">
+            <div>
+                <h1>Teacher Dashboard</h1>
+                <p id="teacherName">Welcome, Teacher</p>
+            </div>
+            <button onclick="logoutUser()">Log out</button>
+        </div>
+
+        <div class="teacher-grid">
+            <div class="teacher-card" onclick="openTeacherAttendance()"><h3>Take Attendance</h3><p>Mark student attendance</p></div>
+            <div class="teacher-card" onclick="openTeacherHomework()"><h3>Give Homework</h3><p>Create and assign homework</p></div>
+            <div class="teacher-card" onclick="openTeacherMarks()"><h3>Test Marks</h3><p>Enter student marks</p></div>
+            <div class="teacher-card" onclick="openTeacherAnnouncements()"><h3>Announcements</h3><p>Send class announcements</p></div>
+            <div class="teacher-card"><h3>Students</h3><p>View student list</p></div>
+            <div class="teacher-card"><h3>Attendance Records</h3><p>View attendance reports</p></div>
+        </div>
+    </div>
+
+
+    <!-- TEACHER ATTENDANCE PAGE -->
+    <div id="teacherAttendancePage" class="hidden">
+        <div class="teacher-attendance-container">
+            <button class="back-btn" onclick="closeTeacherAttendance()">Back to Teacher Dashboard</button>
+            <h2>Take Attendance</h2>
+
+            <div class="attendance-selectors">
+                <div>
+                    <label for="teacherClass">Class</label>
+                    <select id="teacherClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+                </div>
+                <div>
+                    <label for="teacherSection">Section</label>
+                    <select id="teacherSection"><option value="A">A</option><option value="B">B</option></select>
+                </div>
+                <div>
+                    <label for="attendanceDate">Date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+            </div>
+
+            <div id="studentAttendanceList"><p>Select class and section.</p></div>
+
+            <button class="save-attendance-btn" onclick="saveTeacherAttendance()">Save attendance</button>
+            <p id="teacherAttendanceMessage"></p>
+        </div>
+    </div>
+
+
+    <!-- STUDENT HOMEWORK PAGE -->
+    <div id="homeworkPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeHomework()">Back to Dashboard</button>
+            <h2>Homework</h2>
+            <p id="homeworkClassLabel" class="hw-class"></p>
+            <div id="homeworkList" class="hw-list"></div>
+        </div>
+    </div>
+
+
+    <!-- TEACHER HOMEWORK PAGE -->
+    <div id="teacherHomeworkPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeTeacherHomework()">Back to Teacher Dashboard</button>
+            <h2>Give Homework</h2>
+
+            <div class="attendance-selectors">
+                <div>
+                    <label for="hwClass">Class</label>
+                    <select id="hwClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+                </div>
+                <div>
+                    <label for="hwSection">Section</label>
+                    <select id="hwSection"><option value="A">A</option><option value="B">B</option></select>
+                </div>
+                <div>
+                    <label for="hwDue">Due date</label>
+                    <input type="date" id="hwDue">
+                </div>
+            </div>
+
+            <div class="hw-form">
+                <label for="hwSubject">Subject</label>
+                <input id="hwSubject" list="hwSubjects" placeholder="e.g. Maths" maxlength="40">
+                <datalist id="hwSubjects">
+                    <option value="English"><option value="Hindi"><option value="Maths">
+                    <option value="Science"><option value="Social Science"><option value="Computer">
+                </datalist>
+
+                <label for="hwTitle">Title</label>
+                <input id="hwTitle" placeholder="e.g. Chapter 4 exercise" maxlength="100">
+
+                <label for="hwDetails">Details (optional)</label>
+                <textarea id="hwDetails" rows="4" maxlength="1000" placeholder="Write what the students should do"></textarea>
+            </div>
+
+            <button class="save-attendance-btn" onclick="assignHomework()">Assign homework</button>
+            <p id="teacherHomeworkMessage"></p>
+
+            <h2>Homework you assigned</h2>
+            <div id="teacherHomeworkList" class="hw-list"></div>
+        </div>
+    </div>
+
+
+    <!-- STUDENT ANNOUNCEMENTS PAGE -->
+    <div id="announcementsPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeAnnouncements()">Back to Dashboard</button>
+            <h2>Announcements</h2>
+            <div id="announcementsList" class="hw-list"></div>
+        </div>
+    </div>
+
+
+    <!-- TEACHER ANNOUNCEMENTS PAGE -->
+    <div id="teacherAnnouncementsPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeTeacherAnnouncements()">Back to Teacher Dashboard</button>
+            <h2>Send Announcement</h2>
+
+            <div class="attendance-selectors">
+                <div>
+                    <label for="annAudience">Send to</label>
+                    <select id="annAudience">
+                        <option value="all">Whole school</option>
+                        <option value="class">One class</option>
+                    </select>
+                </div>
+                <div id="annClassRow" class="hidden">
+                    <label for="annClass">Class</label>
+                    <select id="annClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+                </div>
+                <div id="annSectionRow">
+                    <label for="annSection">Section</label>
+                    <select id="annSection"><option value="A">A</option><option value="B">B</option></select>
+                </div>
+            </div>
+
+            <div class="hw-form">
+                <label for="annTitle">Title</label>
+                <input id="annTitle" placeholder="e.g. School closed on Friday" maxlength="100">
+
+                <label for="annMessage">Message</label>
+                <textarea id="annMessage" rows="4" maxlength="1000" placeholder="Write the announcement"></textarea>
+            </div>
+
+            <label class="ann-check"><input type="checkbox" id="annImportant"> Mark as important</label>
+
+            <button class="save-attendance-btn" onclick="sendAnnouncement()">Send announcement</button>
+            <p id="teacherAnnouncementMessage"></p>
+
+            <h2>Announcements you sent</h2>
+            <div id="teacherAnnouncementList" class="hw-list"></div>
+        </div>
+    </div>
+
+
+    <!-- STUDENT TEST MARKS PAGE -->
+    <div id="marksPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeMarks()">Back to Dashboard</button>
+            <h2>Test Marks</h2>
+            <p class="hw-class grade-hint"></p>
+            <div id="marksSummary"></div>
+            <div id="marksList" class="hw-list"></div>
+        </div>
+    </div>
+
+
+    <!-- TEACHER TEST MARKS PAGE -->
+    <div id="teacherMarksPage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closeTeacherMarks()">Back to Teacher Dashboard</button>
+            <h2>Enter Test Marks</h2>
+            <p class="hw-class grade-hint"></p>
+
+            <div class="attendance-selectors">
+                <div>
+                    <label for="mkClass">Class</label>
+                    <select id="mkClass"><option value="9">Class 9</option><option value="10">Class 10</option></select>
+                </div>
+                <div>
+                    <label for="mkSection">Section</label>
+                    <select id="mkSection"><option value="A">A</option><option value="B">B</option></select>
+                </div>
+                <div>
+                    <label for="mkMax">Total marks</label>
+                    <input type="number" id="mkMax" min="1" value="50">
+                </div>
+            </div>
+
+            <div class="hw-form">
+                <label for="mkSubject">Subject</label>
+                <input id="mkSubject" list="hwSubjects" placeholder="e.g. Maths" maxlength="40">
+
+                <label for="mkTest">Test name</label>
+                <input id="mkTest" placeholder="e.g. Unit Test 1" maxlength="60">
+            </div>
+
+            <button class="save-attendance-btn" onclick="loadMarkSheet()">Load students</button>
+
+            <div id="markSheet" class="mk-sheet"></div>
+
+            <button id="saveMarksBtn" class="save-attendance-btn hidden" onclick="saveMarks()">Save marks</button>
+            <p id="teacherMarksMessage"></p>
+        </div>
+    </div>
+
+
+    <!-- STUDENT PERFORMANCE PAGE -->
+    <div id="performancePage" class="profile-page hidden">
+        <div class="profile-card">
+            <button class="back-btn" onclick="closePerformance()">Back to Dashboard</button>
+            <h2>Performance</h2>
+            <div id="performanceBody"></div>
+        </div>
+    </div>
+
+
+    <!-- NEEVU: 3D anime character. Put a model named neevu.glb next to this file.
+         Until then, the drawn character below is shown instead. -->
+    <div class="dock" id="dock">
+        <p class="bubble">Let's do our best today!</p>
+        <model-viewer id="neevu3d" src="neevu.glb" alt="Neevu, the 3D school mascot"
+            camera-controls auto-rotate disable-zoom interaction-prompt="none" shadow-intensity="1"></model-viewer>
+        <svg class="fallback" viewBox="0 0 120 160" role="img" aria-label="Neevu, the school mascot">
+            <path d="M16 72Q6 16 60 10Q114 16 104 72Q112 124 94 142L26 142Q8 124 16 72Z" fill="#ff6fb1"/>
+            <rect x="52" y="108" width="16" height="30" rx="6" fill="#ffe0cc"/>
+            <path d="M30 160Q34 134 60 132Q86 134 90 160Z" fill="#1b1f4b"/>
+            <path d="M50 132L60 148 70 132Z" fill="#fff"/>
+            <path d="M54 142L60 138 66 142 64 156H56Z" fill="#e63946"/>
+            <ellipse cx="60" cy="78" rx="34" ry="37" fill="#ffe0cc"/>
+            <ellipse cx="46" cy="84" rx="8.5" ry="11.5" fill="#fff"/><ellipse cx="74" cy="84" rx="8.5" ry="11.5" fill="#fff"/>
+            <ellipse cx="46" cy="86" rx="6.5" ry="9" fill="#4cc3ff"/><ellipse cx="74" cy="86" rx="6.5" ry="9" fill="#4cc3ff"/>
+            <ellipse cx="46" cy="87" rx="3.2" ry="5" fill="#1b1f4b"/><ellipse cx="74" cy="87" rx="3.2" ry="5" fill="#1b1f4b"/>
+            <circle cx="43.5" cy="82" r="2.4" fill="#fff"/><circle cx="71.5" cy="82" r="2.4" fill="#fff"/>
+            <ellipse cx="34" cy="100" rx="6" ry="3.5" fill="#ff6fb1" opacity=".5"/><ellipse cx="86" cy="100" rx="6" ry="3.5" fill="#ff6fb1" opacity=".5"/>
+            <path d="M54 104Q60 110 66 104" fill="none" stroke="#1b1f4b" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 78Q18 28 60 24Q102 28 98 78Q90 52 74 46Q66 60 48 52Q32 56 22 78Z" fill="#ff6fb1"/>
+            <path d="M40 40Q52 34 62 40" fill="none" stroke="#ff9ccb" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <script>
+        (function () {
+            var m = document.getElementById('neevu3d'), d = document.getElementById('dock');
+            m.addEventListener('load', function () { d.classList.add('has-model'); });
+            m.addEventListener('error', function () { m.remove(); });
+        })();
+    </script>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="homework.js"></script>
+    <script type="module" src="announcements.js"></script>
+    <script type="module" src="marks.js"></script>
+    <script type="module" src="performance.js"></script>
+
+</body>
+</html>
